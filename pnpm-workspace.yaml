@@ -1,0 +1,6 @@
+# @parcel/watcher ships ready-made binaries, so its install script is not needed.
+# allowBuilds is for pnpm 11 and later, ignoredBuiltDependencies for pnpm 10.
+allowBuilds:
+  "@parcel/watcher": false
+ignoredBuiltDependencies:
+  - "@parcel/watcher"

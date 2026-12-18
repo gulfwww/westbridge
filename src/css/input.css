@@ -1,0 +1,63 @@
+@import "tailwindcss" source("../");
+
+@font-face { font-family: "Barlow"; src: url("../fonts/barlow-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("../fonts/barlow-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("../fonts/barlow-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Barlow Semi Condensed"; src: url("../fonts/barlow-semi-condensed-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Barlow Semi Condensed"; src: url("../fonts/barlow-semi-condensed-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Barlow Semi Condensed"; src: url("../fonts/barlow-semi-condensed-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+@theme {
+  --font-sans: "Barlow", Arial, sans-serif;
+  --font-display: "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif;
+
+  --color-steel: #142433;    /* main text */
+  --color-deck: #173a5e;     /* dark panels and main buttons */
+  --color-span: #1d4f86;     /* links and second line of the logo */
+  --color-cable: #e0a91f;    /* accent, on dark backgrounds only */
+  --color-concrete: #eef1f2; /* light section background */
+  --color-haze: #cfd7dc;     /* lines and borders */
+  --color-muted: #55636e;    /* secondary text */
+
+  --text-hero: clamp(2.625rem, calc(1.9rem + 3vw), 4.75rem);
+  --text-hero--line-height: 1;
+  --text-title: clamp(2rem, calc(1.6rem + 1.6vw), 3.125rem);
+  --text-title--line-height: 1.05;
+
+  --spacing-section: clamp(4.5rem, 8vw, 7rem);
+}
+
+/* One centred column for the whole site: it never grows past 78rem */
+@utility wrap { width: min(100% - 2.5rem, 78rem); margin-inline: auto; @media (min-width: 48rem) { width: min(100% - 5rem, 78rem); } }
+
+@utility display { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+
+@utility btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.625rem; min-height: 3.25rem; padding-inline: 1.625rem; border-radius: 0.25rem;
+  background: var(--color-deck); color: white; font-weight: 600;
+  &:hover { background: var(--color-span); }
+}
+@utility btn-line {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.625rem; min-height: 3.25rem; padding-inline: 1.625rem; border-radius: 0.25rem;
+  border: 1.5px solid var(--color-steel); font-weight: 600;
+  &:hover { border-color: var(--color-span); color: var(--color-span); }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; } /* 5rem keeps headings clear of the sticky header */
+  :focus-visible { outline: 3px solid var(--color-cable); outline-offset: 3px; }
+  summary::-webkit-details-marker { display: none; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { transition: none !important; } }
+}
+
+@layer components {
+  /* The dimension line: a drawing-style line with end ticks, split into equal spans */
+  .dims { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2rem; }
+  @media (min-width: 64rem) { .dims { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .dims > div { position: relative; border-top: 1.5px solid var(--dim, var(--color-steel)); padding: 1.125rem 0.75rem 0; }
+  .dims > div::before, .dims > div:last-child::after { content: ""; position: absolute; top: -0.5rem; width: 1.5px; height: 1rem; background: var(--dim, var(--color-steel)); }
+  .dims > div::before { left: 0; }
+  .dims > div:nth-child(2)::after { content: ""; position: absolute; top: -0.5rem; width: 1.5px; height: 1rem; background: var(--dim, var(--color-steel)); }
+  .dims > div:last-child::after, .dims > div:nth-child(2)::after { right: 0; }
+  @media (min-width: 64rem) { .dims > div:nth-child(2)::after { content: none; } }
+}
