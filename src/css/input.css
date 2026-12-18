@@ -51,6 +51,14 @@
 }
 
 @layer components {
+  /* Reading progress: a thin bar on the bottom edge of the sticky header, navy to gold */
+  .scroll-progress {
+    position: absolute; inset-inline: 0; bottom: 0; height: 3px;
+    background: linear-gradient(90deg, var(--color-deck), var(--color-span) 60%, var(--color-cable));
+    transform: scaleX(var(--progress, 0)); transform-origin: left;
+    pointer-events: none;
+  }
+
   /* The dimension line: a drawing-style line with end ticks, split into equal spans */
   .dims { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2rem; }
   @media (min-width: 64rem) { .dims { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
